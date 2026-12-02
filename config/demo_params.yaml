@@ -1,0 +1,34 @@
+# Parameters for `make demo`: the same pipeline on small synthetic data (see
+# src/aisvtc/synthetic.py). The dates are fictitious. Results mean nothing about real ships.
+seed: 20261202
+
+days:
+  dev: "2001-01-01"
+  other: ["2001-01-06", "2001-01-10"]
+
+cleaning:
+  mmsi_min: 200000000
+  mmsi_max: 799999999
+  lat_min: 53.0
+  lat_max: 59.0
+  lon_min: 2.0
+  lon_max: 17.0
+  max_jump_kn: 60.0
+
+segments:
+  gap_minutes: 30
+  window_hours: 3
+  min_points: 20
+  min_duration_minutes: 30
+  min_moving_points: 10
+
+split:
+  train: 0.6
+  val: 0.2
+  test: 0.2
+
+cv_folds: 3
+bootstrap_resamples: 200
+permutation_repeats: 5
+ece_bins: 10
+n_jobs: 2

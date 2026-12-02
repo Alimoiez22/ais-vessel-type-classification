@@ -1,0 +1,14 @@
+# Mapping from the self-declared DMA "Ship type" text to the classes of this study.
+# The label is entered by the crew and is noisy; it is not ground truth.
+# Vessels whose declared type is under `dropped`, is missing, or is not listed at all are
+# "unlabelled": they are left out of training and evaluation and counted in
+# experiments/results/label_summary.csv.
+classes:
+  cargo: ["Cargo"]
+  tanker: ["Tanker"]
+  passenger: ["Passenger", "HSC"]
+  fishing: ["Fishing"]
+  tug_towing: ["Tug", "Towing", "Towing long/wide"]
+  pleasure_sailing: ["Pleasure", "Sailing"]
+  service: ["Pilot", "SAR", "Law enforcement", "Port tender", "Dredging", "Military", "Diving", "Anti-pollution", "Medical"]
+dropped: ["Other", "Undefined", "Reserved", "Spare 1", "Spare 2", "WIG", "Not party to conflict"]

@@ -1,0 +1,33 @@
+# All tunable choices of the study. Each one is listed in docs/DECISIONS.md.
+seed: 20261202
+
+days:
+  dev: "2026-10-26"            # development day: train, validation and same-day test vessels
+  other: ["2026-11-07", "2026-11-11"]   # different-day tests (a Saturday and a Wednesday)
+
+cleaning:                      # same rules as the sibling project ais-mobility-warehouse
+  mmsi_min: 200000000
+  mmsi_max: 799999999
+  lat_min: 53.0
+  lat_max: 59.0
+  lon_min: 2.0
+  lon_max: 17.0
+  max_jump_kn: 60.0
+
+segments:
+  gap_minutes: 30              # a gap longer than this starts a new trip
+  window_hours: 3              # trips are cut into windows of at most this length
+  min_points: 20               # after 1-minute downsampling
+  min_duration_minutes: 30
+  min_moving_points: 10        # points with speed >= 1 kn; fewer means "did not move"
+
+split:                         # fractions of labelled vessels of the dev day
+  train: 0.6
+  val: 0.2
+  test: 0.2
+
+cv_folds: 5
+bootstrap_resamples: 2000
+permutation_repeats: 30
+ece_bins: 10
+n_jobs: 2
