@@ -1,0 +1,76 @@
+day,declared_type,study_class,vessels_after_cleaning,vessels_with_moving_segment,moving_segments
+2026-10-26,Cargo,cargo,511,395,1684
+2026-10-26,Fishing,fishing,426,44,111
+2026-10-26,Pleasure,pleasure_sailing,398,24,58
+2026-10-26,Sailing,pleasure_sailing,276,39,92
+2026-10-26,(missing),(unlabelled),265,23,43
+2026-10-26,Passenger,passenger,239,161,734
+2026-10-26,Tanker,tanker,196,165,752
+2026-10-26,Other,(unlabelled),150,46,156
+2026-10-26,Tug,tug_towing,103,54,148
+2026-10-26,SAR,service,95,22,58
+2026-10-26,Pilot,service,61,35,100
+2026-10-26,HSC,passenger,51,18,56
+2026-10-26,Dredging,service,48,23,80
+2026-10-26,Military,service,36,21,46
+2026-10-26,Law enforcement,service,28,13,25
+2026-10-26,Port tender,service,18,2,3
+2026-10-26,Reserved,(unlabelled),14,2,6
+2026-10-26,Towing,tug_towing,14,4,14
+2026-10-26,Diving,service,5,1,2
+2026-10-26,Anti-pollution,service,2,0,0
+2026-10-26,Not party to conflict,(unlabelled),2,1,3
+2026-10-26,Towing long/wide,tug_towing,2,0,0
+2026-10-26,WIG,(unlabelled),2,1,2
+2026-10-26,Medical,service,1,1,1
+2026-10-26,Spare 1,(unlabelled),1,0,0
+2026-11-07,Cargo,cargo,716,549,2484
+2026-11-07,(missing),(unlabelled),510,49,131
+2026-11-07,Fishing,fishing,491,188,834
+2026-11-07,Pleasure,pleasure_sailing,417,89,194
+2026-11-07,Passenger,passenger,291,175,759
+2026-11-07,Sailing,pleasure_sailing,259,66,121
+2026-11-07,Tanker,tanker,227,186,851
+2026-11-07,Other,(unlabelled),192,73,278
+2026-11-07,Tug,tug_towing,150,58,152
+2026-11-07,SAR,service,109,37,75
+2026-11-07,Pilot,service,74,44,154
+2026-11-07,HSC,passenger,68,45,174
+2026-11-07,Dredging,service,66,41,187
+2026-11-07,Military,service,35,12,66
+2026-11-07,Law enforcement,service,33,13,46
+2026-11-07,Port tender,service,18,6,15
+2026-11-07,Reserved,(unlabelled),18,9,35
+2026-11-07,Towing,tug_towing,17,5,19
+2026-11-07,Diving,service,7,0,0
+2026-11-07,Anti-pollution,service,5,2,6
+2026-11-07,WIG,(unlabelled),3,0,0
+2026-11-07,Not party to conflict,(unlabelled),2,0,0
+2026-11-07,Towing long/wide,tug_towing,2,2,11
+2026-11-07,Medical,service,1,0,0
+2026-11-07,Spare 1,(unlabelled),1,0,0
+2026-11-11,Cargo,cargo,643,518,2061
+2026-11-11,Fishing,fishing,469,204,885
+2026-11-11,(missing),(unlabelled),409,51,98
+2026-11-11,Pleasure,pleasure_sailing,352,38,95
+2026-11-11,Passenger,passenger,301,198,903
+2026-11-11,Tanker,tanker,231,186,714
+2026-11-11,Other,(unlabelled),224,100,365
+2026-11-11,Sailing,pleasure_sailing,221,25,71
+2026-11-11,Tug,tug_towing,177,120,307
+2026-11-11,SAR,service,119,44,104
+2026-11-11,Dredging,service,83,50,185
+2026-11-11,Pilot,service,82,49,168
+2026-11-11,HSC,passenger,81,51,189
+2026-11-11,Law enforcement,service,53,27,73
+2026-11-11,Military,service,50,32,71
+2026-11-11,Port tender,service,18,7,27
+2026-11-11,Towing,tug_towing,18,7,21
+2026-11-11,Reserved,(unlabelled),17,8,32
+2026-11-11,Diving,service,11,5,10
+2026-11-11,Anti-pollution,service,10,4,11
+2026-11-11,WIG,(unlabelled),5,1,3
+2026-11-11,Not party to conflict,(unlabelled),4,1,7
+2026-11-11,Medical,service,1,0,0
+2026-11-11,Spare 1,(unlabelled),1,0,0
+2026-11-11,Spare 2,(unlabelled),1,0,0

@@ -91,10 +91,11 @@ def fig_model_comparison(paths: Paths) -> None:
         n = int(d["n_vessels"].iloc[0])
         ax.set_title(f"{set_label(s)}\n({n} vessels)", fontsize=9.5)
         ax.set_yticks(range(len(order)), [MODEL_LABELS[m] for m in reversed(order)])
-        ax.set_xlim(0, 1)
+        ax.set_xlim(0, 1.03)
         ax.set_xlabel("Macro-F1 (segments)")
         ax.grid(axis="y", visible=False)
-    np.atleast_1d(axes)[-1].legend(loc="lower right", fontsize=8.5)
+    handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=2, fontsize=8.5)
     fig.suptitle("Macro-F1 with 95% vessel-bootstrap intervals", fontsize=10.5)
     _save(fig, paths, "model_comparison.png")
 
@@ -170,7 +171,7 @@ def fig_reliability(paths: Paths) -> None:
     df = pd.read_csv(paths.results / "reliability_bins.csv")
     cal = pd.read_csv(paths.results / "calibration.csv")
     df, cal = df[df["eval_set"] == "test"], cal[cal["eval_set"] == "test"]
-    fig, axes = plt.subplots(1, len(MODELS), figsize=(3.3 * len(MODELS), 3.6), sharey=True)
+    fig, axes = plt.subplots(1, len(MODELS), figsize=(3.4 * len(MODELS), 3.9), sharey=True)
     states = [("uncalibrated", "As trained", PALETTE[1]),
               ("temperature_scaled", "Temperature scaled", PALETTE[0])]  # fmt: skip
     for ax, m in zip(axes, MODELS, strict=True):
@@ -184,10 +185,10 @@ def fig_reliability(paths: Paths) -> None:
                     linewidth=1.5, label=f"{label} (ECE {e:.3f})")  # fmt: skip
         ax.set_title(MODEL_LABELS[m], fontsize=10)
         ax.set_xlabel("Mean confidence in bin")
-        ax.set_xlim(0, 1)
-        ax.set_ylim(0, 1)
+        ax.set_xlim(0, 1.02)
+        ax.set_ylim(0, 1.02)
         ax.set_aspect("equal")
-        ax.legend(loc="upper left", fontsize=7.5)
+        ax.legend(loc="lower right", fontsize=7.5)
     axes[0].set_ylabel("Share correct in bin")
     fig.suptitle("Reliability on the same-day test vessels (top predicted class)", fontsize=10.5)
     _save(fig, paths, "reliability.png")
@@ -220,7 +221,7 @@ def fig_permutation(paths: Paths) -> None:
 def fig_ablation(paths: Paths, best: str) -> None:
     df = pd.read_csv(paths.results / "ablation.csv")
     df = df[(df["model"] == best) & (df["config"] != "all")]
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.2), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.2))
     for ax, prefix, title, color in (
         (axes[0], "without_", "One group removed", PALETTE[1]),
         (axes[1], "only_", "One group alone", PALETTE[0]),
@@ -233,7 +234,7 @@ def fig_ablation(paths: Paths, best: str) -> None:
         ax.axvline(0, color="#111827", linewidth=0.8)
         ax.set_yticks(y, [c.removeprefix(prefix) for c in d["config"]])
         ax.set_title(title, fontsize=10)
-        ax.set_xlabel("Change in grouped-CV macro-F1 against all features")
+        ax.set_xlabel("Change in grouped-CV macro-F1")
         ax.grid(axis="y", visible=False)
     fig.suptitle(f"Feature-group ablation, {MODEL_LABELS[best]} (95% paired vessel-bootstrap interval)",
                  fontsize=10.5)  # fmt: skip

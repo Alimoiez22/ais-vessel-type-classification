@@ -32,7 +32,7 @@ def candidates(name: str, seed: int) -> list[dict[str, Any]]:
     """The hyperparameter settings tried for a model. Fixed lists, same on every run."""
     if name == "logreg":
         return list(
-            ParameterGrid({"C": [0.01, 0.1, 1.0, 10.0], "class_weight": [None, "balanced"]})
+            ParameterGrid({"C": [0.01, 0.1, 1.0, 10.0, 100.0], "class_weight": [None, "balanced"]})
         )
     if name == "random_forest":
         return list(

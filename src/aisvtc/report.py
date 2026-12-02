@@ -189,7 +189,7 @@ def cv_table(r: Results) -> str:
         "Model": df["model"].map(MODEL_LABELS),
         "Grouped-CV macro-F1 (mean of folds)": df["cv_macro_f1_mean"],
         "Std of folds": df["cv_macro_f1_std"],
-        "Selected settings": df["params"].map(lambda p: "" if p == "null" else f"`{p}`"),
+        "Selected settings": df["params"].map(lambda p: "" if pd.isna(p) or p == "" else f"`{p}`"),
     })  # fmt: skip
     return md_table(out)
 

@@ -1,0 +1,22 @@
+{
+  "best_model_by_cv": "hist_gb",
+  "params": {
+    "logreg": {
+      "C": 10.0,
+      "class_weight": null
+    },
+    "random_forest": {
+      "class_weight": "balanced_subsample",
+      "max_features": "sqrt",
+      "min_samples_leaf": 5
+    },
+    "hist_gb": {
+      "class_weight": "balanced",
+      "l2_regularization": 1.0,
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 30
+    }
+  }
+}

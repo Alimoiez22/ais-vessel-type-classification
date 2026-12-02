@@ -1,0 +1,4 @@
+day,vessels_after_cleaning,vessels_with_moving_segment,labelled,unlabelled_type_missing,unlabelled_type_in_dropped_list,unlabelled_type_not_in_mapping,vessels_with_more_than_one_declared_type,moving_segments,moving_segments_labelled
+2026-10-26,2944,1095,1022,23,50,0,1,4174,3964
+2026-11-07,3712,1649,1518,49,82,0,3,6592,6148
+2026-11-11,3581,1726,1565,51,110,0,2,6400,5895

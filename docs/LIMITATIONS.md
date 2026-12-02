@@ -43,7 +43,7 @@ Read this before reading any result.
   can still shape some features. A Class A only test is reported as a partial check.
 - **Fixed thresholds.** Speed thresholds, the 30-minute gap, the 3-hour window and the
   one-minute grid were chosen once and not varied. Sensitivity to them was not measured.
-- **Small hyperparameter search.** 8, 12 and 12 candidates. Better settings may exist.
+- **Small hyperparameter search.** 10, 12 and 12 candidates. Better settings may exist.
 - **Logistic regression is plain.** No transforms for skewed features, so the linear
   model is at a disadvantage against the tree models.
 - **One split.** One seed for the vessel split. Variation between splits is partly visible

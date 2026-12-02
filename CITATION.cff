@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "What kind of ship is this? Vessel-type classification from AIS movement alone"
+type: software
+authors:
+  - family-names: Moiez
+    given-names: Ali
+repository-code: "https://github.com/Alimoiez22/ais-vessel-type-classification"
+license: MIT
+date-released: "2026-12-02"

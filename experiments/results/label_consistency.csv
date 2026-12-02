@@ -1,0 +1,4 @@
+day_a,day_b,vessels_on_both_days,declared_on_both,declared_type_differs,declared_on_one_day_only,study_class_on_both,study_class_differs
+2026-10-26,2026-11-07,2007,1795,4,142,1662,0
+2026-10-26,2026-11-11,1973,1779,4,138,1644,0
+2026-11-07,2026-11-11,2524,2170,0,249,1993,0

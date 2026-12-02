@@ -235,7 +235,7 @@ def stage_tune(paths: Paths, params: dict[str, Any], class_map: ClassMap) -> Non
             ba = [float(M.balanced_accuracy(M.confusion(y[fold_of == f], pred[fold_of == f], K)))
                   for f in range(int(params["cv_folds"]))]  # fmt: skip
             rows.append({
-                "model": name, "candidate": ci, "params": json.dumps(hp, sort_keys=True),
+                "model": name, "candidate": ci, "params": json.dumps(hp, sort_keys=True) if hp else "",
                 "cv_macro_f1_mean": np.mean(f1), "cv_macro_f1_std": np.std(f1, ddof=1),
                 "cv_balanced_accuracy_mean": np.mean(ba),
                 "fold_macro_f1": json.dumps([round(v, 4) for v in f1]),
