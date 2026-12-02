@@ -1,0 +1,31 @@
+{
+  "files": {
+    "aisdk-2026-10-26.zip": {
+      "url": "http://aisdata.ais.dk/aisdk-2026-10-26.zip",
+      "zip_bytes": 567515915,
+      "zip_sha256": "b4fb3ecb2968b235054f2d810b119026973e311a33a50f6a958728a3d40a7e19",
+      "csv_name": "aisdk-2026-10-26.csv",
+      "csv_bytes": 2861014646,
+      "recorded_utc": "2026-12-02T00:15:08Z",
+      "note": "downloaded 2026-10-29 for the sibling project ais-mobility-warehouse; same file, same checksum as its data.lock.json"
+    },
+    "aisdk-2026-11-07.zip": {
+      "url": "http://aisdata.ais.dk/aisdk-2026-11-07.zip",
+      "zip_bytes": 624675560,
+      "zip_sha256": "49389c8a3d744e3e92f73a1ccfe036b3a3af3ff06512fcadb2c6f6295fad2539",
+      "csv_name": "aisdk-2026-11-07.csv",
+      "csv_bytes": 3193696014,
+      "recorded_utc": "2026-12-02T00:15:09Z",
+      "note": "downloaded 2026-12-02"
+    },
+    "aisdk-2026-11-11.zip": {
+      "url": "http://aisdata.ais.dk/aisdk-2026-11-11.zip",
+      "zip_bytes": 618159387,
+      "zip_sha256": "9952e3556deae34aa64187577b97d214818072eaa561fcef3bdc7c41752f4772",
+      "csv_name": "aisdk-2026-11-11.csv",
+      "csv_bytes": 3098406758,
+      "recorded_utc": "2026-12-02T00:15:11Z",
+      "note": "downloaded 2026-12-02"
+    }
+  }
+}
