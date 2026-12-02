@@ -66,7 +66,7 @@ def config_hash(*objects: Any) -> str:
 def run_metadata(
     stage: str, params: dict[str, Any], extra: dict[str, Any] | None = None
 ) -> dict[str, Any]:
-    status = _git("status", "--porcelain")
+    status = _git("status", "--porcelain", "--untracked-files=no")
     meta: dict[str, Any] = {
         "stage": stage,
         "utc_time": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
