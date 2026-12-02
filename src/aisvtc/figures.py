@@ -171,24 +171,28 @@ def fig_reliability(paths: Paths) -> None:
     df = pd.read_csv(paths.results / "reliability_bins.csv")
     cal = pd.read_csv(paths.results / "calibration.csv")
     df, cal = df[df["eval_set"] == "test"], cal[cal["eval_set"] == "test"]
-    fig, axes = plt.subplots(1, len(MODELS), figsize=(3.4 * len(MODELS), 3.9), sharey=True)
+    fig, axes = plt.subplots(1, len(MODELS), figsize=(3.4 * len(MODELS), 4.2), sharey=True)
     states = [("uncalibrated", "As trained", PALETTE[1]),
               ("temperature_scaled", "Temperature scaled", PALETTE[0])]  # fmt: skip
     for ax, m in zip(axes, MODELS, strict=True):
         ax.plot(
             [0, 1], [0, 1], color=GREY, linestyle="--", linewidth=1, label="Perfect calibration"
         )
+        notes = []
         for state, label, color in states:
             d = df[(df["model"] == m) & (df["state"] == state)]
             e = cal[(cal["model"] == m) & (cal["state"] == state)]["ece"].iloc[0]
             ax.plot(d["mean_confidence"], d["accuracy"], "o-", color=color, markersize=4,
-                    linewidth=1.5, label=f"{label} (ECE {e:.3f})")  # fmt: skip
+                    linewidth=1.5, label=label)  # fmt: skip
+            notes.append(f"ECE {label.lower()}: {e:.3f}")
+        ax.text(0.03, 0.97, "\n".join(notes), transform=ax.transAxes, va="top", fontsize=8)
         ax.set_title(MODEL_LABELS[m], fontsize=10)
         ax.set_xlabel("Mean confidence in bin")
         ax.set_xlim(0, 1.02)
         ax.set_ylim(0, 1.02)
         ax.set_aspect("equal")
-        ax.legend(loc="lower right", fontsize=7.5)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=3, fontsize=8.5)
     axes[0].set_ylabel("Share correct in bin")
     fig.suptitle("Reliability on the same-day test vessels (top predicted class)", fontsize=10.5)
     _save(fig, paths, "reliability.png")

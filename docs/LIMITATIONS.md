@@ -58,7 +58,8 @@ Read this before reading any result.
 - **Permutation-importance brackets show permutation noise only**, not sampling
   uncertainty.
 - **Expected calibration error is a rough measure** at this sample size and depends on the
-  binning.
+  binning. Its bootstrap interval is a percentile interval of an estimator that is
+  biased upwards in small samples, so the point estimate can sit at the low end of it.
 - **Several models and sets are compared without correction for multiple comparisons.**
 
 ## Use
