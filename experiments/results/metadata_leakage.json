@@ -1,0 +1,58 @@
+{
+  "stage": "leakage",
+  "utc_time": "2026-12-02T00:43:08Z",
+  "git_commit": "7fe491fa3aa9b040a06c1e27056d33f6fca58528",
+  "git_dirty": true,
+  "seed": 20261202,
+  "python": "3.12.15",
+  "packages": {
+    "duckdb": "2.0.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "threads_used": 2,
+  "ram_gb": 15.7,
+  "params": {
+    "seed": 20261202,
+    "days": {
+      "dev": "2026-10-26",
+      "other": [
+        "2026-11-07",
+        "2026-11-11"
+      ]
+    },
+    "cleaning": {
+      "mmsi_min": 200000000,
+      "mmsi_max": 799999999,
+      "lat_min": 53.0,
+      "lat_max": 59.0,
+      "lon_min": 2.0,
+      "lon_max": 17.0,
+      "max_jump_kn": 60.0
+    },
+    "segments": {
+      "gap_minutes": 30,
+      "window_hours": 3,
+      "min_points": 20,
+      "min_duration_minutes": 30,
+      "min_moving_points": 10
+    },
+    "split": {
+      "train": 0.6,
+      "val": 0.2,
+      "test": 0.2
+    },
+    "cv_folds": 5,
+    "bootstrap_resamples": 2000,
+    "permutation_repeats": 30,
+    "ece_bins": 10,
+    "n_jobs": 2
+  },
+  "repeats": 3
+}
