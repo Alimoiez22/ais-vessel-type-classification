@@ -106,8 +106,11 @@ Sources: `experiments/results/test_metrics.csv`, `leakage_cv.csv`, `calibration.
 
 ![Model comparison](docs/figures/model_comparison.png)
 
-The figures and tables are stated without interpretation. Interpreting them is the
-author's task ([docs/WRITEUP_OUTLINE.md](docs/WRITEUP_OUTLINE.md)).
+In short: movement alone separates the seven declared classes far better than the baselines,
+but much of the apparent skill disappears with an honest evaluation. A random split of
+segments inflates macro-F1 by 0.155, and new days cost another 0.15 to 0.17. Cargo and tanker
+are the classes movement cannot tell apart. Draft interpretation (assistant, not yet reviewed
+by the author): [docs/WRITEUP_OUTLINE.md](docs/WRITEUP_OUTLINE.md).
 
 ## Quickstart
 
@@ -173,9 +176,11 @@ This project was built with Claude Code (an AI coding assistant) on the dates sh
 commit history, from the author's written direction: the idea, the research questions,
 the data source and the method requirements. The assistant proposed the detailed design,
 wrote the code, tests and documents, searched and checked the literature, and ran the
-experiments. All design decisions are marked "proposed by Claude, author to review" in
-[docs/DECISIONS.md](docs/DECISIONS.md) and await the author's review. The interpretation
-of the results is not written yet and is the author's own work.
+experiments. The design decisions in [docs/DECISIONS.md](docs/DECISIONS.md) were accepted
+by the author as a batch on 9 December 2026, on the assistant's recommendation, without an
+item-by-item review. Draft interpretations of the results are in
+[docs/WRITEUP_OUTLINE.md](docs/WRITEUP_OUTLINE.md), written by the assistant and marked as not
+yet reviewed by the author.
 
 ## Licence
 
