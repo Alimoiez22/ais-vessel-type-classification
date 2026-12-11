@@ -1,5 +1,7 @@
 # What kind of ship is this? Vessel-type classification from AIS movement alone
 
+**[Project report (PDF)](report/Project_Report.pdf)** · [read it on GitHub](report/Project_Report.md)
+
 [![ci](https://github.com/Alimoiez22/ais-vessel-type-classification/actions/workflows/ci.yml/badge.svg)](https://github.com/Alimoiez22/ais-vessel-type-classification/actions/workflows/ci.yml)
 
 Every ship with an AIS transponder broadcasts where it is and how it moves, and also a
