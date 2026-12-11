@@ -138,6 +138,38 @@ git commit, hardware). `make final` reads the test sets and adds a line to
 If a daily file is already unzipped somewhere else, set `AISVTC_EXTRA_RAW_DIR` to that
 folder and the download of that day is skipped.
 
+## Tools and why they were chosen
+
+| Tool | What it does here | Why this one |
+|---|---|---|
+| DuckDB | Cleans the ship data and builds features in SQL | Handles a 3 GB file on a laptop with no server |
+| Parquet | Stores the feature tables | Cleaning does not have to run again for each experiment |
+| scikit-learn | Logistic regression, random forest, gradient boosting | One linear, one bagged and one boosted model on the same features. 612 training ships are too few for deep learning |
+| SciPy, NumPy | Calibration and bootstrap intervals | Every score comes with a range |
+| matplotlib | Figures | Made from the result files |
+| pytest, ruff, mypy, GitHub Actions | Tests and CI | Tests fail if a forbidden column reaches the model |
+
+## Build steps
+
+1. **Clean three days** with the six rules from the warehouse project, rewritten for DuckDB. On the shared day, each rule removes exactly the same number of rows.
+2. **Cut tracks into segments** of at most three hours.
+3. **Build 34 movement features,** and keep out anything that gives the answer away.
+4. **Split by ship,** so no ship is in both training and test.
+5. **Choose the model on training ships only,** then read the test sets once. Each read is logged.
+6. **Test on two later days** with ships the model has never seen.
+7. **Check the confidence** of the model, and look at what it gets wrong.
+
+## Problems found and how they were solved
+
+| Problem | How it showed up | What fixed it |
+|---|---|---|
+| A random split flatters the model | Segments of the same ship land in both training and test, which raises macro-F1 by 0.155 | All splits are by ship, and the size of the error is reported as a result |
+| Columns that give away the answer | Crews type in "engaged in fishing", and length or cargo nearly names the type | Only speed, course, position and time are used |
+| Reporting rate reveals the equipment | Class A and Class B transponders report at different rates | Every ship is reduced to one report per minute |
+| The model was too sure of itself | Its calibration error was 0.163 | Temperature scaling on validation ships brought it to 0.042 without changing any prediction |
+| The search stopped at its edge | The first tuning run for logistic regression picked the largest value on offer | A larger value was added and tuning rerun, before any test set was read. The choice did not change |
+| Ships can be identified | A plain hash of a nine-digit number can be reversed by trying them all | IDs in examples are salted and shortened, and the salt stays on my machine |
+
 ## Repository layout
 
 ```
